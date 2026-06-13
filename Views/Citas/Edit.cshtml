@@ -1,0 +1,52 @@
+@model GlamApp.Models.Cita
+@{ ViewData["Title"] = "Editar Cita"; }
+
+<h2>Editar Cita</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="ClienteId" class="form-label">Cliente</label>
+                <select asp-for="ClienteId" asp-items="ViewBag.ClienteId" class="form-select"></select>
+                <span asp-validation-for="ClienteId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="EmpleadoId" class="form-label">Empleado</label>
+                <select asp-for="EmpleadoId" asp-items="ViewBag.EmpleadoId" class="form-select"></select>
+                <span asp-validation-for="EmpleadoId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="FechaCita" class="form-label"></label>
+                <input asp-for="FechaCita" type="datetime-local" class="form-control" />
+                <span asp-validation-for="FechaCita" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Estado" class="form-label"></label>
+                <select asp-for="Estado" class="form-select">
+                    <option>Pendiente</option>
+                    <option>Confirmada</option>
+                    <option>Completada</option>
+                    <option>Cancelada</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Total" class="form-label"></label>
+                <input asp-for="Total" class="form-control" />
+                <span asp-validation-for="Total" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Observaciones" class="form-label"></label>
+                <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-dark">Guardar</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

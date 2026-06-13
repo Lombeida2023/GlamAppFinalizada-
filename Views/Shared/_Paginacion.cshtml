@@ -1,0 +1,24 @@
+@model GlamApp.ViewModels.PaginadoViewModel<dynamic>
+
+<nav aria-label="Paginación">
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <small class="text-muted">
+            Mostrando @((Model.PaginaActual - 1) * Model.TamanoPagina + 1)–@(Math.Min(Model.PaginaActual * Model.TamanoPagina, Model.TotalRegistros))
+            de @Model.TotalRegistros registros
+        </small>
+        <ul class="pagination mb-0">
+            <li class="page-item @(!Model.TienePaginaAnterior ? "disabled" : "")">
+                <a class="page-link" href="?pagina=@(Model.PaginaActual - 1)&buscar=@Model.Buscar">Anterior</a>
+            </li>
+            @for (int i = Math.Max(1, Model.PaginaActual - 2); i <= Math.Min(Model.TotalPaginas, Model.PaginaActual + 2); i++)
+            {
+                <li class="page-item @(i == Model.PaginaActual ? "active" : "")">
+                    <a class="page-link" href="?pagina=@i&buscar=@Model.Buscar">@i</a>
+                </li>
+            }
+            <li class="page-item @(!Model.TienePaginaSiguiente ? "disabled" : "")">
+                <a class="page-link" href="?pagina=@(Model.PaginaActual + 1)&buscar=@Model.Buscar">Siguiente</a>
+            </li>
+        </ul>
+    </div>
+</nav>

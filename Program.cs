@@ -1,31 +1,75 @@
- using GlamApp.Data;                                                                                                                                          
-  using Microsoft.EntityFrameworkCore;
-                                                                                                                                                               
-  var builder = WebApplication.CreateBuilder(args);                                                                                                          
+using GlamApp.Data;
+using GlamApp.Services;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
-  builder.Services.AddDbContext<AppDbContext>(options =>
-      options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+var builder = WebApplication.CreateBuilder(args);
 
-  builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-  var app = builder.Build();
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+{
+    options.SignIn.RequireConfirmedAccount = false;
+    options.Password.RequireDigit = false;
+    options.Password.RequiredLength = 6;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
+})
+.AddRoles<IdentityRole>()
+.AddEntityFrameworkStores<AppDbContext>();
 
-  if (!app.Environment.IsDevelopment())
-  {
-      app.UseExceptionHandler("/Home/Error");
-      app.UseHsts();
-  }
+builder.Services.AddScoped<SeederService>();
 
-  app.UseHttpsRedirection();
-  app.UseRouting();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 
-  app.UseAuthorization();
+builder.Services.AddControllersWithViews();
+builder.Services.AddRazorPages();
 
-  app.MapStaticAssets();
+var app = builder.Build();
 
-  app.MapControllerRoute(
-      name: "default",
-      pattern: "{controller=Home}/{action=Index}/{id?}")
-      .WithStaticAssets();
+// Sembrar rol Admin al primer usuario registrado
+using (var scope = app.Services.CreateScope())
+{
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
 
-  app.Run();
+    if (!await roleManager.RoleExistsAsync("Admin"))
+        await roleManager.CreateAsync(new IdentityRole("Admin"));
+
+    // Asignar Admin al primer usuario registrado si ninguno tiene el rol aún
+    var admins = await userManager.GetUsersInRoleAsync("Admin");
+    if (admins.Count == 0)
+    {
+        var primerUsuario = userManager.Users.OrderBy(u => u.Id).FirstOrDefault();
+        if (primerUsuario != null)
+            await userManager.AddToRoleAsync(primerUsuario, "Admin");
+    }
+}
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseRouting();
+app.UseSession();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapStaticAssets();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}")
+    .WithStaticAssets();
+
+app.MapRazorPages();
+
+app.Run();

@@ -1,7 +1,7 @@
-using System.ComponentModel.DataAnnotations;
-
-  namespace GlamApp.Models;
-
+ using System.ComponentModel.DataAnnotations;                                                                      
+   
+  namespace GlamApp.Models;                                                                                         
+                                                                                                                  
   public class Servicio
   {
       public int Id { get; set; }
@@ -22,6 +22,7 @@ using System.ComponentModel.DataAnnotations;
       public Categoria? Categoria { get; set; }
 
       public bool Activo { get; set; } = true;
-
       public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
+      public DateTime FechaActualizacion { get; set; } = DateTime.UtcNow;
+      public DateTime? FechaEliminacion { get; set; }
   }

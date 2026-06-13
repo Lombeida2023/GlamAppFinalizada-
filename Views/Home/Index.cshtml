@@ -1,8 +1,231 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+@{
+    ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@if (!SignInManager.IsSignedIn(User))
+{
+    <!-- ══ HERO — visitante ══════════════════════════════════════ -->
+    <div style="position:relative; min-height:100vh; margin:-1rem -12px 0; overflow:hidden;
+                display:flex; align-items:center; justify-content:center;">
+
+        <!-- Imagen de fondo -->
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1400&q=80"
+             alt="Salón de belleza"
+             style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;" />
+
+        <!-- Overlay degradado -->
+        <div style="position:absolute; inset:0;
+                    background:linear-gradient(135deg, rgba(61,14,40,0.88) 0%, rgba(92,26,62,0.78) 60%, rgba(139,34,82,0.65) 100%);">
+        </div>
+
+        <!-- Contenido -->
+        <div class="text-center text-white py-5" style="position:relative; z-index:1; padding:2rem;">
+            <i class="fa-solid fa-scissors" style="font-size:3.5rem; opacity:0.9; margin-bottom:0.8rem; display:block;"></i>
+            <h1 style="font-family:'Playfair Display',serif; font-size:3.8rem; font-weight:700; letter-spacing:3px; margin-bottom:0.5rem;">
+                GlamApp
+            </h1>
+            <p style="font-size:1.1rem; opacity:0.85; max-width:420px; margin:0.5rem auto 2rem; font-weight:300; letter-spacing:0.5px;">
+                Sistema de gestión para salón de belleza
+            </p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a asp-area="Identity" asp-page="/Account/Login"
+                   style="background:#fff; color:#5c1a3e; border:none; border-radius:30px;
+                          padding:0.8rem 2.4rem; font-weight:600; font-size:1rem;
+                          text-decoration:none; box-shadow:0 8px 24px rgba(0,0,0,0.2);
+                          transition:transform 0.2s, box-shadow 0.2s;"
+                   onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 32px rgba(0,0,0,0.28)'"
+                   onmouseout="this.style.transform='';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.2)'">
+                    <i class="fa-solid fa-right-to-bracket me-2"></i>Iniciar sesión
+                </a>
+                <a asp-area="Identity" asp-page="/Account/Register"
+                   style="background:transparent; color:#fff; border:2px solid rgba(255,255,255,0.65);
+                          border-radius:30px; padding:0.8rem 2.4rem; font-weight:500; font-size:1rem;
+                          text-decoration:none; transition:all 0.2s; backdrop-filter:blur(4px);"
+                   onmouseover="this.style.background='rgba(255,255,255,0.18)';this.style.borderColor='#fff'"
+                   onmouseout="this.style.background='transparent';this.style.borderColor='rgba(255,255,255,0.65)'">
+                    <i class="fa-solid fa-user-plus me-2"></i>Registrarse
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ GALERÍA DE SERVICIOS — visitante ══════════════════════ -->
+    <div class="container py-5">
+        <div class="text-center mb-4">
+            <h2 style="font-family:'Playfair Display',serif; color:var(--glam-plum);">Nuestros Servicios</h2>
+            <p class="text-muted">Belleza y bienestar en un solo lugar</p>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div style="border-radius:14px; overflow:hidden; position:relative; height:260px; box-shadow:0 4px 20px rgba(92,26,62,0.15);">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80"
+                         alt="Estilismo de cabello"
+                         style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s;"
+                         onmouseover="this.style.transform='scale(1.05)'"
+                         onmouseout="this.style.transform='scale(1)'" />
+                    <div style="position:absolute; bottom:0; left:0; right:0;
+                                background:linear-gradient(transparent, rgba(61,14,40,0.85));
+                                padding:1.2rem; color:#fff;">
+                        <div style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:600;">Estilismo de Cabello</div>
+                        <div style="font-size:0.82rem; opacity:0.85;">Cortes, color y tratamientos</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div style="border-radius:14px; overflow:hidden; position:relative; height:260px; box-shadow:0 4px 20px rgba(92,26,62,0.15);">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80"
+                         alt="Manicure y uñas"
+                         style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s;"
+                         onmouseover="this.style.transform='scale(1.05)'"
+                         onmouseout="this.style.transform='scale(1)'" />
+                    <div style="position:absolute; bottom:0; left:0; right:0;
+                                background:linear-gradient(transparent, rgba(61,14,40,0.85));
+                                padding:1.2rem; color:#fff;">
+                        <div style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:600;">Manicure & Nail Art</div>
+                        <div style="font-size:0.82rem; opacity:0.85;">Uñas acrílicas, gel y diseños</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div style="border-radius:14px; overflow:hidden; position:relative; height:260px; box-shadow:0 4px 20px rgba(92,26,62,0.15);">
+                    <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80"
+                         alt="Maquillaje profesional"
+                         style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s;"
+                         onmouseover="this.style.transform='scale(1.05)'"
+                         onmouseout="this.style.transform='scale(1)'" />
+                    <div style="position:absolute; bottom:0; left:0; right:0;
+                                background:linear-gradient(transparent, rgba(61,14,40,0.85));
+                                padding:1.2rem; color:#fff;">
+                        <div style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:600;">Maquillaje Profesional</div>
+                        <div style="font-size:0.82rem; opacity:0.85;">Social, novia y artístico</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div style="border-radius:14px; overflow:hidden; position:relative; height:220px; box-shadow:0 4px 20px rgba(92,26,62,0.15);">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700&q=80"
+                         alt="Spa facial"
+                         style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s;"
+                         onmouseover="this.style.transform='scale(1.05)'"
+                         onmouseout="this.style.transform='scale(1)'" />
+                    <div style="position:absolute; bottom:0; left:0; right:0;
+                                background:linear-gradient(transparent, rgba(61,14,40,0.85));
+                                padding:1.2rem; color:#fff;">
+                        <div style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:600;">Spa Facial</div>
+                        <div style="font-size:0.82rem; opacity:0.85;">Tratamientos rejuvenecedores</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div style="border-radius:14px; overflow:hidden; position:relative; height:220px; box-shadow:0 4px 20px rgba(92,26,62,0.15);">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=700&q=80"
+                         alt="Masajes y bienestar"
+                         style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s;"
+                         onmouseover="this.style.transform='scale(1.05)'"
+                         onmouseout="this.style.transform='scale(1)'" />
+                    <div style="position:absolute; bottom:0; left:0; right:0;
+                                background:linear-gradient(transparent, rgba(61,14,40,0.85));
+                                padding:1.2rem; color:#fff;">
+                        <div style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:600;">Masajes & Bienestar</div>
+                        <div style="font-size:0.82rem; opacity:0.85;">Relajación y tratamientos corporales</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- ══ HERO — autenticado ════════════════════════════════════ -->
+    <div style="position:relative; margin:-1rem -12px 0; overflow:hidden; height:220px;
+                display:flex; align-items:center; justify-content:center;">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1400&q=80"
+             alt="Salón" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top;" />
+        <div style="position:absolute; inset:0; background:linear-gradient(135deg, rgba(61,14,40,0.88), rgba(139,34,82,0.75));"></div>
+        <div class="text-center text-white" style="position:relative; z-index:1;">
+            <i class="fa-solid fa-scissors" style="font-size:2rem; opacity:0.9;"></i>
+            <h1 style="font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:700; letter-spacing:2px; margin:0.3rem 0 0.2rem;">GlamApp</h1>
+            <p style="opacity:0.85; font-size:0.95rem; margin:0; font-weight:300;">Sistema de gestión para salón de belleza</p>
+        </div>
+    </div>
+
+    <!-- ══ MÓDULOS ═══════════════════════════════════════════════ -->
+    <div class="container py-4" style="max-width:960px;">
+
+        <h5 class="text-center mb-3" style="font-family:'Playfair Display',serif; color:var(--glam-plum);">
+            Módulos del sistema
+        </h5>
+
+        <div class="row g-3 justify-content-center mb-4">
+            @{
+                var modulos = new[] {
+                    ("Categorias","Index","fa-tags","Categorías"),
+                    ("Servicios","Index","fa-spa","Servicios"),
+                    ("Clientes","Index","fa-users","Clientes"),
+                    ("Empleados","Index","fa-user-tie","Empleados"),
+                    ("Citas","Index","fa-calendar-check","Citas"),
+                    ("Sucursales","Index","fa-store","Sucursales"),
+                    ("Reportes","Index","fa-chart-bar","Reportes"),
+                };
+            }
+            @foreach (var (ctrl, action, icon, label) in modulos)
+            {
+                <div class="col-6 col-sm-4 col-md-3">
+                    <a asp-controller="@ctrl" asp-action="@action" class="text-decoration-none">
+                        <div class="card text-center p-3 h-100 glam-module-card">
+                            <div style="font-size:2rem; color:var(--glam-plum); margin-bottom:0.4rem;">
+                                <i class="fa-solid @icon"></i>
+                            </div>
+                            <div style="font-weight:600; color:var(--glam-plum); font-size:0.88rem;">@label</div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+
+        <!-- ══ GALERÍA COMPACTA ══════════════════════════════════ -->
+        <div class="row g-2 mb-4">
+            <div class="col-4">
+                <div style="border-radius:10px; overflow:hidden; height:130px;">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=75"
+                         alt="Cabello" style="width:100%; height:100%; object-fit:cover;" />
+                </div>
+            </div>
+            <div class="col-4">
+                <div style="border-radius:10px; overflow:hidden; height:130px;">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=75"
+                         alt="Uñas" style="width:100%; height:100%; object-fit:cover;" />
+                </div>
+            </div>
+            <div class="col-4">
+                <div style="border-radius:10px; overflow:hidden; height:130px;">
+                    <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=400&q=75"
+                         alt="Maquillaje" style="width:100%; height:100%; object-fit:cover;" />
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ CARGA MASIVA ══════════════════════════════════════ -->
+        <div class="card p-4 text-center" style="border:1.5px solid var(--glam-border);">
+            <h5 style="font-family:'Playfair Display',serif; color:var(--glam-plum); margin-bottom:0.4rem;">
+                <i class="fa-solid fa-database me-2" style="color:var(--glam-rose);"></i>Carga masiva de datos
+            </h5>
+            <p class="text-muted mb-3" style="font-size:0.87rem;">
+                Genera exactamente 500,000 registros de prueba en la base de datos.
+            </p>
+            <div class="d-flex gap-2 justify-content-center flex-wrap">
+                <a asp-controller="Home" asp-action="SembrarDatos" class="btn btn-warning"
+                   onclick="return confirm('¿Deseas generar los 500,000 registros? Este proceso puede tomar varios minutos.')">
+                    <i class="fa-solid fa-bolt me-1"></i> Generar 500,000 registros
+                </a>
+                <a asp-controller="Home" asp-action="ResetearYSembrar" class="btn btn-danger"
+                   onclick="return confirm('Esto BORRARÁ todos los datos existentes y volverá a sembrar. ¿Continuar?')">
+                    <i class="fa-solid fa-rotate me-1"></i> Resetear y regenerar datos
+                </a>
+            </div>
+        </div>
+    </div>
+}

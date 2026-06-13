@@ -1,7 +1,7 @@
-using System.ComponentModel.DataAnnotations;
-
-  namespace GlamApp.Models;
-
+using System.ComponentModel.DataAnnotations;                                                                      
+   
+  namespace GlamApp.Models;                                                                                         
+                                                                                                                  
   public class Cliente
   {
       public int Id { get; set; }
@@ -22,6 +22,7 @@ using System.ComponentModel.DataAnnotations;
       public string Email { get; set; } = string.Empty;
 
       public bool Activo { get; set; } = true;
-
       public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
+      public DateTime FechaActualizacion { get; set; } = DateTime.UtcNow;
+      public DateTime? FechaEliminacion { get; set; }
   }

@@ -1,0 +1,115 @@
+@model GlamApp.ViewModels.ReportesViewModel
+@{ ViewData["Title"] = "Reportes y Estadísticas"; }
+
+<h2>Reportes y Estadísticas</h2>
+<hr />
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-dark">
+            <div class="card-body">
+                <h6 class="card-title">Total ingresos (citas)</h6>
+                <h3 class="card-text">$@Model.TotalGeneralCitas.ToString("N2")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-secondary">
+            <div class="card-body">
+                <h6 class="card-title">Promedio por cita</h6>
+                <h3 class="card-text">$@Model.PromedioTotalCita.ToString("N2")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h6 class="card-title">Clientes activos</h6>
+                <h3 class="card-text">@Model.TotalClientesActivos.ToString("N0")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger">
+            <div class="card-body">
+                <h6 class="card-title">Clientes inactivos</h6>
+                <h3 class="card-text">@Model.TotalClientesInactivos.ToString("N0")</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header fw-bold">Citas por mes (últimos 12 meses)</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark">
+                        <tr><th>Mes</th><th>Citas</th><th>Ingresos</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in Model.CitasPorMes)
+                        {
+                            <tr>
+                                <td>@m.Mes/@m.Anio</td>
+                                <td>@m.TotalCitas.ToString("N0")</td>
+                                <td>$@m.TotalIngresos.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header fw-bold">Top 10 servicios más solicitados</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark">
+                        <tr><th>#</th><th>Servicio</th><th>Solicitudes</th><th>Ingresos</th></tr>
+                    </thead>
+                    <tbody>
+                        @{ int pos = 1; }
+                        @foreach (var s in Model.TopServicios)
+                        {
+                            <tr>
+                                <td>@pos++</td>
+                                <td>@s.Nombre</td>
+                                <td>@s.TotalSolicitudes.ToString("N0")</td>
+                                <td>$@s.TotalIngresos.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header fw-bold">Top 10 clientes con más citas</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark">
+                        <tr><th>#</th><th>Cliente</th><th>Total citas</th><th>Total gastado</th></tr>
+                    </thead>
+                    <tbody>
+                        @{ int pos2 = 1; }
+                        @foreach (var c in Model.TopClientes)
+                        {
+                            <tr>
+                                <td>@pos2++</td>
+                                <td>@c.NombreCompleto</td>
+                                <td>@c.TotalCitas.ToString("N0")</td>
+                                <td>$@c.TotalGastado.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

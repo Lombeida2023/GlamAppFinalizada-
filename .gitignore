@@ -1,0 +1,22 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.log
+
+## Secretos
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+
+## Carpetas de publicación
+publish/
+out/
+
+## Rider / JetBrains
+.idea/
+
+## VS Code
+.vscode/

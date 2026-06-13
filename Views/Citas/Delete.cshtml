@@ -1,0 +1,26 @@
+@model GlamApp.Models.Cita
+@{ ViewData["Title"] = "Eliminar Cita"; }
+
+<h2>Eliminar Cita</h2>
+<div class="alert alert-warning">
+    Esta acción aplicará <strong>eliminación lógica</strong>. El registro no se borrará físicamente de la base de datos.
+</div>
+<dl class="row">
+    <dt class="col-sm-3">Cliente</dt>
+    <dd class="col-sm-9">@Model.Cliente?.Nombre @Model.Cliente?.Apellido</dd>
+    <dt class="col-sm-3">Empleado</dt>
+    <dd class="col-sm-9">@Model.Empleado?.Nombre @Model.Empleado?.Apellido</dd>
+    <dt class="col-sm-3">Fecha</dt>
+    <dd class="col-sm-9">@Model.FechaCita.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9">@Model.Estado</dd>
+    <dt class="col-sm-3">Total</dt>
+    <dd class="col-sm-9">$@Model.Total.ToString("N2")</dd>
+</dl>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
