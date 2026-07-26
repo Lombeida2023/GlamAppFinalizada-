@@ -21,6 +21,7 @@
 
   ## Arquitectura del proyecto
 
+  
   GlamApp/
   ├── Models/                → Entidades del dominio
   │   └── Ia/                → Modelos para integración con Ollama
