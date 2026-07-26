@@ -1,0 +1,89 @@
+@{
+    ViewData["Title"] = "Asistente IA";
+}
+
+<style>
+    .chat-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .chat-usuario {
+        align-self: flex-end;
+        background-color: #d63384;
+        color: white;
+        border-radius: 16px 16px 4px 16px;
+        padding: 10px 16px;
+        max-width: 75%;
+    }
+    .chat-asistente {
+        align-self: flex-start;
+        background-color: #fff0f7;
+        border: 1px solid #f48fb1;
+        color: #333;
+        border-radius: 16px 16px 16px 4px;
+        padding: 10px 16px;
+        max-width: 75%;
+    }
+</style>
+
+<div class="container mt-4">
+    <h2><i class="fa-solid fa-wand-magic-sparkles me-2" style="color:#d63384"></i>Asistente de Belleza</h2>
+    <p class="text-muted">Haz una pregunta sobre servicios, citas o recomendaciones del salón.</p>
+
+    <div id="historial" class="chat-container mb-3"></div>
+
+    <div class="card shadow-sm" style="border-top: 3px solid #d63384;">
+        <div class="card-body">
+            <div class="mb-3">
+                <label for="consulta" class="form-label fw-bold">Tu pregunta:</label>
+                <textarea id="consulta" class="form-control" rows="3"
+                    placeholder="Ej: ¿Qué servicios de coloración tienen disponibles?"></textarea>
+            </div>
+            <button id="btnConsultar" class="btn" style="background-color:#d63384; color:white;">
+                <span id="spinnerBtn" class="spinner-border spinner-border-sm d-none"
+                      role="status"></span>
+                Consultar IA
+            </button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.getElementById('btnConsultar').addEventListener('click', async () => {
+    const consulta = document.getElementById('consulta').value.trim();
+    if (!consulta) return alert('Escribe una pregunta primero.');
+
+    const btn = document.getElementById('btnConsultar');
+    const spinner = document.getElementById('spinnerBtn');
+    btn.disabled = true;
+    spinner.classList.remove('d-none');
+
+    const historial = document.getElementById('historial');
+
+    const msgUsuario = document.createElement('div');
+    msgUsuario.className = 'chat-usuario';
+    msgUsuario.textContent = consulta;
+    historial.appendChild(msgUsuario);
+
+    const resp = await fetch('/api/ia/generar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ consulta })
+    });
+    const data = await resp.json();
+
+    const msgAsistente = document.createElement('div');
+    msgAsistente.className = 'chat-asistente';
+    msgAsistente.textContent = data.respuesta;
+    historial.appendChild(msgAsistente);
+
+    historial.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+    document.getElementById('consulta').value = '';
+    btn.disabled = false;
+    spinner.classList.add('d-none');
+});
+</script>
+}

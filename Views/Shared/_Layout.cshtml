@@ -59,6 +59,22 @@
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="Reportes" asp-action="Index">Reportes</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Asistente" asp-action="Index">Asistente IA</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    Inventario
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Proveedores" asp-action="Index">Proveedores</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Productos" asp-action="Index">Productos</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><a class="dropdown-item" asp-controller="Ventas" asp-action="Index">Ventas</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Pagos" asp-action="Index">Pagos</a></li>
+                                    <li><a class="dropdown-item" asp-controller="MovimientosInventario" asp-action="Index">Movimientos</a></li>
+                                </ul>
+                            </li>
                         </ul>
                     }
                     <ul class="navbar-nav ms-auto">

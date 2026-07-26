@@ -1,0 +1,112 @@
+@model GlamApp.Models.Venta
+@{ ViewData["Title"] = "Detalle de Venta"; }
+
+<h2>Detalle de Venta #@Model.Id</h2>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Sucursal</dt>
+    <dd class="col-sm-9">@Model.Sucursal?.Nombre</dd>
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9">
+        @{
+            var badge = Model.Estado switch
+            {
+                "Confirmada" => "bg-success",
+                "Pendiente"  => "bg-warning text-dark",
+                "Anulada"    => "bg-danger",
+                _            => "bg-secondary"
+            };
+        }
+        <span class="badge @badge">@Model.Estado</span>
+    </dd>
+    <dt class="col-sm-3">Subtotal</dt>
+    <dd class="col-sm-9">$@Model.Subtotal.ToString("0.00")</dd>
+    <dt class="col-sm-3">Total</dt>
+    <dd class="col-sm-9">$@Model.Total.ToString("0.00")</dd>
+    <dt class="col-sm-3">Fecha Venta</dt>
+    <dd class="col-sm-9">@Model.FechaVenta.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Fecha Creación</dt>
+    <dd class="col-sm-9">@Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</dd>
+</dl>
+
+@if (Model.DetallesVenta.Any())
+{
+    <h5 class="mt-4">Productos de la venta</h5>
+    <table class="table table-bordered table-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Unit.</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model.DetallesVenta)
+            {
+                <tr>
+                    <td>@d.Producto?.Nombre</td>
+                    <td>@d.Cantidad</td>
+                    <td>$@d.PrecioUnitario.ToString("0.00")</td>
+                    <td>$@d.Subtotal.ToString("0.00")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (Model.Pagos.Any())
+{
+    <h5 class="mt-4">Pagos registrados</h5>
+    <table class="table table-bordered table-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Proveedor</th>
+                <th>Monto</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Pagos)
+            {
+                <tr>
+                    <td>@p.ProveedorPago</td>
+                    <td>$@p.Monto.ToString("0.00")</td>
+                    <td>
+                        @{
+                            var bp = p.Estado switch
+                            {
+                                "Aprobado"  => "bg-success",
+                                "Pendiente" => "bg-warning text-dark",
+                                "Fallido"   => "bg-danger",
+                                "Expirado"  => "bg-dark",
+                                _           => "bg-secondary"
+                            };
+                        }
+                        <span class="badge @bp">@p.Estado</span>
+                    </td>
+                    <td>@p.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (Model.Estado == "Pendiente")
+{
+    <a asp-controller="Pagos" asp-action="CreateLink" asp-route-ventaId="@Model.Id"
+       class="btn btn-warning mt-3">
+        Generar orden y pagar con PayPhone
+    </a>
+    <a asp-controller="Pagos" asp-action="CreatePayPalOrder" asp-route-ventaId="@Model.Id"
+       class="btn btn-primary mt-3">
+        Pagar con PayPal Sandbox
+    </a>
+    <a asp-controller="Pagos" asp-action="PayPalButton" asp-route-ventaId="@Model.Id"
+       class="btn btn-info mt-3">
+        Pagar con botón PayPal / Tarjeta Sandbox
+    </a>
+}
+
+<a asp-action="Index" class="btn btn-outline-secondary mt-2">Volver</a>

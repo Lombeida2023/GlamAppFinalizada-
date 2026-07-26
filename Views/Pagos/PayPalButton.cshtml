@@ -1,0 +1,50 @@
+@model GlamApp.Models.Venta
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    ViewData["Title"] = "Pagar con PayPal";
+    var paypalClientId = Configuration["PayPal:ClientId"];
+}
+
+<h2>Pagar con PayPal — Venta #@Model.Id</h2>
+<hr />
+<p><strong>Total:</strong> $@Model.Total.ToString("0.00")</p>
+
+<div id="paypal-button-container" style="max-width:480px;"></div>
+
+@section Scripts {
+<script src="https://www.paypal.com/sdk/js?client-id=@paypalClientId&currency=USD&components=buttons&enable-funding=card"></script>
+<script>
+    var pagoId = null;
+
+    function showMessage(msg, type) {
+        var div = document.createElement('div');
+        div.className = 'alert alert-' + type + ' mt-3';
+        div.innerText = msg;
+        document.getElementById('paypal-button-container').after(div);
+    }
+
+    paypal.Buttons({
+        createOrder: function () {
+            return fetch('/Pagos/CreatePayPalButtonOrderJson?ventaId=@Model.Id', { method: 'POST' })
+                .then(r => r.json())
+                .then(data => {
+                    pagoId = data.pagoId;
+                    return data.paypalOrderId;
+                });
+        },
+        onApprove: function (data) {
+            return fetch('/Pagos/CapturePayPalButtonOrderJson', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ paypalOrderId: data.orderID, pagoId: pagoId })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) window.location.href = data.redirectUrl;
+            });
+        },
+        onCancel: function () { showMessage('Pago cancelado por el usuario.', 'warning'); },
+        onError: function (err) { showMessage('Ocurrió un error con PayPal Sandbox.', 'danger'); }
+    }).render('#paypal-button-container');
+</script>
+}

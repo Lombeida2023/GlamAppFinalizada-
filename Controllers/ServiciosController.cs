@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GlamApp.Controllers;
 
-[Authorize]
+[Authorize(Roles = "Admin,Supervisor")]
 public class ServiciosController : Controller
 {
     private readonly AppDbContext _context;

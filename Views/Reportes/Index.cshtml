@@ -1,53 +1,91 @@
 @model GlamApp.ViewModels.ReportesViewModel
 @{ ViewData["Title"] = "Reportes y Estadísticas"; }
 
-<h2>Reportes y Estadísticas</h2>
-<hr />
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Reportes y Estadísticas</h2>
+    <a asp-action="Pdf" class="btn btn-danger">
+        <i class="fa-solid fa-file-pdf me-1"></i> Descargar PDF
+    </a>
+</div>
+<p class="text-muted small mb-4">Generado el @Model.FechaGeneracion.ToString("dd/MM/yyyy HH:mm")</p>
 
+@* KPIs *@
 <div class="row g-3 mb-4">
-    <div class="col-md-3">
-        <div class="card text-white bg-dark">
+    <div class="col-6 col-md-3">
+        <div class="card text-white bg-dark h-100">
             <div class="card-body">
-                <h6 class="card-title">Total ingresos (citas)</h6>
+                <h6 class="card-title">Ingresos por citas</h6>
                 <h3 class="card-text">$@Model.TotalGeneralCitas.ToString("N2")</h3>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card text-white bg-secondary">
+    <div class="col-6 col-md-3">
+        <div class="card text-white bg-secondary h-100">
             <div class="card-body">
                 <h6 class="card-title">Promedio por cita</h6>
                 <h3 class="card-text">$@Model.PromedioTotalCita.ToString("N2")</h3>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card text-white bg-success">
+    <div class="col-6 col-md-3">
+        <div class="card text-white bg-success h-100">
             <div class="card-body">
                 <h6 class="card-title">Clientes activos</h6>
                 <h3 class="card-text">@Model.TotalClientesActivos.ToString("N0")</h3>
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card text-white bg-danger">
+    <div class="col-6 col-md-3">
+        <div class="card text-white bg-danger h-100">
             <div class="card-body">
                 <h6 class="card-title">Clientes inactivos</h6>
                 <h3 class="card-text">@Model.TotalClientesInactivos.ToString("N0")</h3>
             </div>
         </div>
     </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-white bg-primary h-100">
+            <div class="card-body">
+                <h6 class="card-title">Total ventas</h6>
+                <h3 class="card-text">$@Model.TotalVentas.ToString("N2")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-white bg-success h-100">
+            <div class="card-body">
+                <h6 class="card-title">Pagos aprobados</h6>
+                <h3 class="card-text">$@Model.TotalPagosAprobados.ToString("N2")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-white bg-dark h-100">
+            <div class="card-body">
+                <h6 class="card-title">Total productos</h6>
+                <h3 class="card-text">@Model.TotalProductos.ToString("N0")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-white bg-warning h-100">
+            <div class="card-body">
+                <h6 class="card-title">Bajo stock</h6>
+                <h3 class="card-text">@Model.ProductosBajoStockCount.ToString("N0")</h3>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="row g-4">
+
+    @* Reporte 1 *@
     <div class="col-md-6">
-        <div class="card">
-            <div class="card-header fw-bold">Citas por mes (últimos 12 meses)</div>
+        <div class="card h-100">
+            <div class="card-header fw-bold">1. Citas por mes (últimos 12 meses)</div>
             <div class="card-body p-0">
                 <table class="table table-sm mb-0">
-                    <thead class="table-dark">
-                        <tr><th>Mes</th><th>Citas</th><th>Ingresos</th></tr>
-                    </thead>
+                    <thead class="table-dark"><tr><th>Mes/Año</th><th>Citas</th><th>Ingresos</th></tr></thead>
                     <tbody>
                         @foreach (var m in Model.CitasPorMes)
                         {
@@ -63,20 +101,41 @@
         </div>
     </div>
 
+    @* Reporte 4 *@
     <div class="col-md-6">
-        <div class="card">
-            <div class="card-header fw-bold">Top 10 servicios más solicitados</div>
+        <div class="card h-100">
+            <div class="card-header fw-bold">4. Citas por estado</div>
             <div class="card-body p-0">
                 <table class="table table-sm mb-0">
-                    <thead class="table-dark">
-                        <tr><th>#</th><th>Servicio</th><th>Solicitudes</th><th>Ingresos</th></tr>
-                    </thead>
+                    <thead class="table-dark"><tr><th>Estado</th><th>Total</th><th>%</th></tr></thead>
                     <tbody>
-                        @{ int pos = 1; }
+                        @foreach (var e in Model.CitasPorEstado)
+                        {
+                            <tr>
+                                <td>@e.Estado</td>
+                                <td>@e.Total.ToString("N0")</td>
+                                <td>@e.Porcentaje%</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @* Reporte 2 *@
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-bold">2. Top 10 servicios más solicitados</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark"><tr><th>#</th><th>Servicio</th><th>Solicitudes</th><th>Ingresos</th></tr></thead>
+                    <tbody>
+                        @{ int i2 = 1; }
                         @foreach (var s in Model.TopServicios)
                         {
                             <tr>
-                                <td>@pos++</td>
+                                <td>@i2++</td>
                                 <td>@s.Nombre</td>
                                 <td>@s.TotalSolicitudes.ToString("N0")</td>
                                 <td>$@s.TotalIngresos.ToString("N2")</td>
@@ -88,20 +147,38 @@
         </div>
     </div>
 
-    <div class="col-md-12">
-        <div class="card">
-            <div class="card-header fw-bold">Top 10 clientes con más citas</div>
+    @* Reporte 10 *@
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-bold">10. Top 10 categorías con más servicios</div>
             <div class="card-body p-0">
                 <table class="table table-sm mb-0">
-                    <thead class="table-dark">
-                        <tr><th>#</th><th>Cliente</th><th>Total citas</th><th>Total gastado</th></tr>
-                    </thead>
+                    <thead class="table-dark"><tr><th>#</th><th>Categoría</th><th>Servicios</th></tr></thead>
                     <tbody>
-                        @{ int pos2 = 1; }
+                        @{ int i10 = 1; }
+                        @foreach (var c in Model.TopCategorias)
+                        {
+                            <tr><td>@i10++</td><td>@c.Nombre</td><td>@c.TotalServicios.ToString("N0")</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @* Reporte 3 *@
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-bold">3. Top 10 clientes con más citas</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark"><tr><th>#</th><th>Cliente</th><th>Citas</th><th>Gastado</th></tr></thead>
+                    <tbody>
+                        @{ int i3 = 1; }
                         @foreach (var c in Model.TopClientes)
                         {
                             <tr>
-                                <td>@pos2++</td>
+                                <td>@i3++</td>
                                 <td>@c.NombreCompleto</td>
                                 <td>@c.TotalCitas.ToString("N0")</td>
                                 <td>$@c.TotalGastado.ToString("N2")</td>
@@ -112,4 +189,168 @@
             </div>
         </div>
     </div>
+
+    @* Reporte 5 *@
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-bold">5. Top 10 empleados con más citas atendidas</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark"><tr><th>#</th><th>Empleado</th><th>Citas</th><th>Ingresos</th></tr></thead>
+                    <tbody>
+                        @{ int i5 = 1; }
+                        @foreach (var e in Model.TopEmpleados)
+                        {
+                            <tr>
+                                <td>@i5++</td>
+                                <td>@e.NombreCompleto</td>
+                                <td>@e.TotalCitas.ToString("N0")</td>
+                                <td>$@e.TotalIngresos.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @* Reporte 6 *@
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-bold">6. Top 10 sucursales por ingresos</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark"><tr><th>#</th><th>Sucursal</th><th>Ventas</th><th>Ingresos</th></tr></thead>
+                    <tbody>
+                        @{ int i6 = 1; }
+                        @foreach (var s in Model.IngresosPorSucursal)
+                        {
+                            <tr>
+                                <td>@i6++</td>
+                                <td>@s.Nombre</td>
+                                <td>@s.TotalVentas.ToString("N0")</td>
+                                <td>$@s.TotalIngresos.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @* Reporte 7 *@
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-bold">7. Ventas por estado</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark"><tr><th>Estado</th><th>Cantidad</th><th>Monto total</th></tr></thead>
+                    <tbody>
+                        @foreach (var v in Model.VentasPorEstado)
+                        {
+                            <tr>
+                                <td>@v.Estado</td>
+                                <td>@v.Total.ToString("N0")</td>
+                                <td>$@v.MontoTotal.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @* Reporte 8 *@
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-bold">8. Pagos por proveedor (PayPal vs PayPhone)</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark"><tr><th>Proveedor</th><th>Pagos</th><th>Monto total</th></tr></thead>
+                    <tbody>
+                        @foreach (var p in Model.PagosPorProveedor)
+                        {
+                            <tr>
+                                <td>@p.Proveedor</td>
+                                <td>@p.TotalPagos.ToString("N0")</td>
+                                <td>$@p.MontoTotal.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @* Reporte 9 *@
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-bold">9. Movimientos de inventario por tipo</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark"><tr><th>Tipo</th><th>Movimientos</th><th>Unidades</th></tr></thead>
+                    <tbody>
+                        @foreach (var m in Model.MovimientosPorTipo)
+                        {
+                            <tr>
+                                <td>@m.Tipo</td>
+                                <td>@m.TotalMovimientos.ToString("N0")</td>
+                                <td>@m.TotalCantidad.ToString("N0")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @* Reporte 12 *@
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-bold">12. Top 10 proveedores por cantidad de productos</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark"><tr><th>#</th><th>Proveedor</th><th>Productos</th></tr></thead>
+                    <tbody>
+                        @{ int i12 = 1; }
+                        @foreach (var p in Model.TopProveedores)
+                        {
+                            <tr><td>@i12++</td><td>@p.Nombre</td><td>@p.TotalProductos.ToString("N0")</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @* Reporte 11 *@
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header fw-bold text-danger">
+                11. Productos con bajo stock (stock &le; mínimo) — mostrando primeros 20
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-dark">
+                        <tr><th>Código</th><th>Producto</th><th>Categoría</th><th>Proveedor</th><th>Stock</th><th>Mínimo</th><th>Precio</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Model.ProductosBajoStock)
+                        {
+                            <tr class="@(p.Stock == 0 ? "table-danger" : "table-warning")">
+                                <td><code>@p.Codigo</code></td>
+                                <td>@p.Nombre</td>
+                                <td>@p.Categoria?.Nombre</td>
+                                <td>@p.Proveedor?.Nombre</td>
+                                <td><strong>@p.Stock</strong></td>
+                                <td>@p.StockMinimo</td>
+                                <td>$@p.PrecioVenta.ToString("0.00")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
 </div>

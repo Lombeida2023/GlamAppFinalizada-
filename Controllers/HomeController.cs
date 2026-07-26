@@ -38,6 +38,12 @@ public class HomeController : Controller
         if (!_env.IsDevelopment()) return NotFound();
 
         // Eliminar datos en orden correcto por FK
+        await _context.Database.ExecuteSqlRawAsync("DELETE FROM \"MovimientosInventario\"");
+        await _context.Database.ExecuteSqlRawAsync("DELETE FROM \"DetallesVenta\"");
+        await _context.Database.ExecuteSqlRawAsync("DELETE FROM \"Pagos\"");
+        await _context.Database.ExecuteSqlRawAsync("DELETE FROM \"Ventas\"");
+        await _context.Database.ExecuteSqlRawAsync("DELETE FROM \"Productos\"");
+        await _context.Database.ExecuteSqlRawAsync("DELETE FROM \"Proveedores\"");
         await _context.Database.ExecuteSqlRawAsync("DELETE FROM \"DetalleCitas\"");
         await _context.Database.ExecuteSqlRawAsync("DELETE FROM \"Citas\"");
         await _context.Database.ExecuteSqlRawAsync("DELETE FROM \"Clientes\"");

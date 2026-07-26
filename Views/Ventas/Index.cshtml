@@ -1,0 +1,82 @@
+@model GlamApp.ViewModels.PaginadoViewModel<GlamApp.Models.Venta>
+@{ ViewData["Title"] = "Ventas"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Ventas</h2>
+    <a asp-action="Create" class="btn btn-success">+ Nueva Venta</a>
+</div>
+
+<form method="get" class="mb-3 d-flex gap-2">
+    <input type="text" name="buscar" value="@Model.Buscar" class="form-control" placeholder="Buscar por estado..." style="max-width:300px" />
+    <button class="btn btn-outline-secondary">Buscar</button>
+    @if (!string.IsNullOrEmpty(Model.Buscar))
+    {
+        <a asp-action="Index" class="btn btn-outline-danger">Limpiar</a>
+    }
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Sucursal</th>
+                <th>Estado</th>
+                <th>Subtotal</th>
+                <th>Total</th>
+                <th>Fecha Venta</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Sucursal?.Nombre</td>
+                    <td>
+                        @{
+                            var badgeVenta = item.Estado switch
+                            {
+                                "Confirmada" => "bg-success",
+                                "Pendiente"  => "bg-warning text-dark",
+                                "Anulada"    => "bg-danger",
+                                _            => "bg-secondary"
+                            };
+                        }
+                        <span class="badge @badgeVenta">@item.Estado</span>
+                    </td>
+                    <td>$@item.Subtotal.ToString("0.00")</td>
+                    <td>$@item.Total.ToString("0.00")</td>
+                    <td>@item.FechaVenta.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <small class="text-muted">
+        Mostrando @((Model.PaginaActual - 1) * Model.TamanoPagina + 1)–@(Math.Min(Model.PaginaActual * Model.TamanoPagina, Model.TotalRegistros))
+        de @Model.TotalRegistros registros
+    </small>
+    <nav>
+        <ul class="pagination mb-0">
+            <li class="page-item @(!Model.TienePaginaAnterior ? "disabled" : "")">
+                <a class="page-link" href="?pagina=@(Model.PaginaActual - 1)&buscar=@Model.Buscar">Anterior</a>
+            </li>
+            @for (int i = Math.Max(1, Model.PaginaActual - 2); i <= Math.Min(Model.TotalPaginas, Model.PaginaActual + 2); i++)
+            {
+                <li class="page-item @(i == Model.PaginaActual ? "active" : "")">
+                    <a class="page-link" href="?pagina=@i&buscar=@Model.Buscar">@i</a>
+                </li>
+            }
+            <li class="page-item @(!Model.TienePaginaSiguiente ? "disabled" : "")">
+                <a class="page-link" href="?pagina=@(Model.PaginaActual + 1)&buscar=@Model.Buscar">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
+</div>

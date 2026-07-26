@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GlamApp.Controllers;
 
-[Authorize]
+[Authorize(Roles = "Admin,Supervisor,Operador")]
 public class CitasController : Controller
 {
     private readonly AppDbContext _context;

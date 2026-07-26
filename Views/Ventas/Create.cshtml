@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Nueva Venta";
+}
+
+<h2>Nueva Venta</h2>
+<hr />
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form asp-action="Create" method="post">
+    <table class="table table-bordered" id="tablaProductos">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="filas">
+            <tr>
+                <td>
+                    <select name="productoIds" class="form-select producto-select">
+                        @foreach (SelectListItem item in (SelectList)ViewBag.Productos)
+                        {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+                </td>
+                <td><input type="number" name="cantidades" class="form-control" value="1" min="1" /></td>
+                <td><button type="button" class="btn btn-danger btn-sm" onclick="eliminarFila(this)">Quitar</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button type="button" class="btn btn-secondary mb-3" onclick="agregarFila()">+ Agregar producto</button>
+
+    <div class="mt-2">
+        <button type="submit" class="btn btn-success">Crear venta y elegir pasarela de pago</button>
+        <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+<script>
+    var productosHtml = document.querySelector('#filas tr').innerHTML;
+
+    function agregarFila() {
+        var tr = document.createElement('tr');
+        tr.innerHTML = productosHtml;
+        document.getElementById('filas').appendChild(tr);
+    }
+
+    function eliminarFila(btn) {
+        var filas = document.querySelectorAll('#filas tr');
+        if (filas.length > 1) btn.closest('tr').remove();
+    }
+</script>
+}

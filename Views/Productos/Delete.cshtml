@@ -1,0 +1,28 @@
+@model GlamApp.Models.Producto
+@{ ViewData["Title"] = "Eliminar Producto"; }
+
+<h2>Eliminar Producto</h2>
+<div class="alert alert-warning">
+    Esta acción aplicará <strong>eliminación lógica</strong>. El registro no se borrará físicamente de la base de datos.
+</div>
+<dl class="row">
+    <dt class="col-sm-3">Código</dt>
+    <dd class="col-sm-9"><code>@Model.Codigo</code></dd>
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">Categoría</dt>
+    <dd class="col-sm-9">@Model.Categoria?.Nombre</dd>
+    <dt class="col-sm-3">Proveedor</dt>
+    <dd class="col-sm-9">@Model.Proveedor?.Nombre</dd>
+    <dt class="col-sm-3">Precio Venta</dt>
+    <dd class="col-sm-9">$@Model.PrecioVenta.ToString("0.00")</dd>
+    <dt class="col-sm-3">Stock actual</dt>
+    <dd class="col-sm-9">@Model.Stock</dd>
+</dl>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>

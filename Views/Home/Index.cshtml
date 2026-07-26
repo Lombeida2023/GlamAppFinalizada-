@@ -213,17 +213,21 @@ else
             <h5 style="font-family:'Playfair Display',serif; color:var(--glam-plum); margin-bottom:0.4rem;">
                 <i class="fa-solid fa-database me-2" style="color:var(--glam-rose);"></i>Carga masiva de datos
             </h5>
-            <p class="text-muted mb-3" style="font-size:0.87rem;">
-                Genera exactamente 500,000 registros de prueba en la base de datos.
+            <p class="text-muted mb-1" style="font-size:0.87rem;">
+                Genera <strong>1,000,000 registros</strong> distribuidos en dos fases automáticas.
+            </p>
+            <p class="text-muted mb-3" style="font-size:0.82rem;">
+                <span class="badge" style="background:var(--glam-plum);">Fase 1</span> 500,000 registros base &nbsp;·&nbsp;
+                <span class="badge" style="background:var(--glam-rose);">Fase 2</span> 500,000 registros nuevos (proveedores, productos, ventas, pagos, inventario)
             </p>
             <div class="d-flex gap-2 justify-content-center flex-wrap">
                 <a asp-controller="Home" asp-action="SembrarDatos" class="btn btn-warning"
-                   onclick="return confirm('¿Deseas generar los 500,000 registros? Este proceso puede tomar varios minutos.')">
-                    <i class="fa-solid fa-bolt me-1"></i> Generar 500,000 registros
+                   onclick="return confirm('Se generarán los registros faltantes hasta completar 1,000,000. Este proceso puede tomar varios minutos. ¿Continuar?')">
+                    <i class="fa-solid fa-bolt me-1"></i> Generar 1,000,000 registros
                 </a>
                 <a asp-controller="Home" asp-action="ResetearYSembrar" class="btn btn-danger"
-                   onclick="return confirm('Esto BORRARÁ todos los datos existentes y volverá a sembrar. ¿Continuar?')">
-                    <i class="fa-solid fa-rotate me-1"></i> Resetear y regenerar datos
+                   onclick="return confirm('Esto BORRARÁ todos los datos existentes y regenerará el millón de registros desde cero. ¿Continuar?')">
+                    <i class="fa-solid fa-rotate me-1"></i> Resetear y regenerar todo
                 </a>
             </div>
         </div>

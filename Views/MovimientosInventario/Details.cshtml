@@ -1,0 +1,41 @@
+@model GlamApp.Models.MovimientoInventario
+@{ ViewData["Title"] = "Detalle de Movimiento"; }
+
+<h2>Detalle de Movimiento #@Model.Id</h2>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Producto</dt>
+    <dd class="col-sm-9">@Model.Producto?.Nombre</dd>
+    <dt class="col-sm-3">Sucursal</dt>
+    <dd class="col-sm-9">@Model.Sucursal?.Nombre</dd>
+    <dt class="col-sm-3">Tipo</dt>
+    <dd class="col-sm-9">
+        @{
+            var badge = Model.TipoMovimiento switch
+            {
+                "Entrada"       => "bg-success",
+                "Salida"        => "bg-danger",
+                "Ajuste"        => "bg-warning text-dark",
+                "Devolucion"    => "bg-info text-dark",
+                "Transferencia" => "bg-primary",
+                _               => "bg-secondary"
+            };
+        }
+        <span class="badge @badge">@Model.TipoMovimiento</span>
+    </dd>
+    <dt class="col-sm-3">Cantidad</dt>
+    <dd class="col-sm-9">@Model.Cantidad</dd>
+    <dt class="col-sm-3">Stock Anterior</dt>
+    <dd class="col-sm-9">@Model.StockAnterior</dd>
+    <dt class="col-sm-3">Stock Posterior</dt>
+    <dd class="col-sm-9">@Model.StockPosterior</dd>
+    <dt class="col-sm-3">Referencia</dt>
+    <dd class="col-sm-9">@Model.Referencia</dd>
+    <dt class="col-sm-3">Observación</dt>
+    <dd class="col-sm-9">@Model.Observacion</dd>
+    <dt class="col-sm-3">Usuario</dt>
+    <dd class="col-sm-9">@Model.UsuarioId</dd>
+    <dt class="col-sm-3">Fecha Movimiento</dt>
+    <dd class="col-sm-9">@Model.FechaMovimiento.ToString("dd/MM/yyyy HH:mm")</dd>
+</dl>
+<a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
