@@ -22,6 +22,60 @@ namespace GlamApp.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("GlamApp.Models.AuditoriaLog", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Accion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("DireccionIP")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Entidad")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("IdentificadorEntidad")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("UsuarioId")
+                        .HasMaxLength(450)
+                        .HasColumnType("character varying(450)");
+
+                    b.Property<string>("ValorAnterior")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ValorNuevo")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Accion")
+                        .HasDatabaseName("IX_AuditoriaLogs_Accion");
+
+                    b.HasIndex("Entidad")
+                        .HasDatabaseName("IX_AuditoriaLogs_Entidad");
+
+                    b.HasIndex("FechaCreacion")
+                        .HasDatabaseName("IX_AuditoriaLogs_FechaCreacion");
+
+                    b.ToTable("AuditoriaLogs");
+                });
+
             modelBuilder.Entity("GlamApp.Models.Categoria", b =>
                 {
                     b.Property<int>("Id")
@@ -37,6 +91,9 @@ namespace GlamApp.Migrations
                         .IsRequired()
                         .HasMaxLength(250)
                         .HasColumnType("character varying(250)");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("FechaActualizacion")
                         .HasColumnType("timestamp with time zone");
@@ -96,14 +153,28 @@ namespace GlamApp.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
+                    b.Property<int?>("SucursalId")
+                        .HasColumnType("integer");
+
                     b.Property<decimal>("Total")
                         .HasColumnType("numeric");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ClienteId");
+                    b.HasIndex("ClienteId")
+                        .HasDatabaseName("IX_Citas_ClienteId");
 
-                    b.HasIndex("EmpleadoId");
+                    b.HasIndex("EmpleadoId")
+                        .HasDatabaseName("IX_Citas_EmpleadoId");
+
+                    b.HasIndex("Estado")
+                        .HasDatabaseName("IX_Citas_Estado");
+
+                    b.HasIndex("FechaCita")
+                        .HasDatabaseName("IX_Citas_FechaCita");
+
+                    b.HasIndex("SucursalId")
+                        .HasDatabaseName("IX_Citas_SucursalId");
 
                     b.ToTable("Citas");
                 });
@@ -123,6 +194,9 @@ namespace GlamApp.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("text");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -149,6 +223,12 @@ namespace GlamApp.Migrations
                         .HasColumnType("character varying(20)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Activo")
+                        .HasDatabaseName("IX_Clientes_Activo");
+
+                    b.HasIndex("Email")
+                        .HasDatabaseName("IX_Clientes_Email");
 
                     b.ToTable("Clientes");
                 });
@@ -191,6 +271,41 @@ namespace GlamApp.Migrations
                     b.ToTable("DetalleCitas");
                 });
 
+            modelBuilder.Entity("GlamApp.Models.DetalleVenta", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("PrecioUnitario")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("ProductoId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Subtotal")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("VentaId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductoId");
+
+                    b.HasIndex("VentaId");
+
+                    b.ToTable("DetallesVenta");
+                });
+
             modelBuilder.Entity("GlamApp.Models.Empleado", b =>
                 {
                     b.Property<int>("Id")
@@ -206,6 +321,9 @@ namespace GlamApp.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("text");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -231,6 +349,9 @@ namespace GlamApp.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<int?>("SucursalId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Telefono")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -238,7 +359,343 @@ namespace GlamApp.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Activo")
+                        .HasDatabaseName("IX_Empleados_Activo");
+
+                    b.HasIndex("SucursalId")
+                        .HasDatabaseName("IX_Empleados_SucursalId");
+
                     b.ToTable("Empleados");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.MovimientoInventario", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("FechaMovimiento")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Observacion")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("ProductoId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Referencia")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
+
+                    b.Property<int>("StockAnterior")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StockPosterior")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SucursalId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TipoMovimiento")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("UsuarioId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("character varying(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FechaMovimiento")
+                        .HasDatabaseName("IX_MovInventario_FechaMovimiento");
+
+                    b.HasIndex("ProductoId")
+                        .HasDatabaseName("IX_MovInventario_ProductoId");
+
+                    b.HasIndex("SucursalId")
+                        .HasDatabaseName("IX_MovInventario_SucursalId");
+
+                    b.HasIndex("TipoMovimiento")
+                        .HasDatabaseName("IX_MovInventario_TipoMovimiento");
+
+                    b.ToTable("MovimientosInventario");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.NotificacionEmail", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Asunto")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
+
+                    b.Property<string>("Cuerpo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Destinatario")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("FechaEnvio")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaSolicitud")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Intentos")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("MensajeError")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("TipoNotificacion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Estado")
+                        .HasDatabaseName("IX_NotificacionesEmail_Estado");
+
+                    b.HasIndex("TipoNotificacion")
+                        .HasDatabaseName("IX_NotificacionesEmail_Tipo");
+
+                    b.ToTable("NotificacionesEmail");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.Pago", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime?>("FechaConfirmacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("GatewayResponse")
+                        .HasColumnType("text");
+
+                    b.Property<string>("IdentificadorExterno")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
+
+                    b.Property<int>("IntentosVerificacion")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("MensajeRespuesta")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Moneda")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<decimal>("Monto")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("PayPalApprovalUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("PayPalCaptureId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("PayPalOrderId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("PayphonePaymentUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("ProveedorPago")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("VentaId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Estado")
+                        .HasDatabaseName("IX_Pagos_Estado");
+
+                    b.HasIndex("IdentificadorExterno")
+                        .HasDatabaseName("IX_Pagos_IdentificadorExterno");
+
+                    b.HasIndex("ProveedorPago")
+                        .HasDatabaseName("IX_Pagos_ProveedorPago");
+
+                    b.HasIndex("VentaId")
+                        .HasDatabaseName("IX_Pagos_VentaId");
+
+                    b.ToTable("Pagos");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.Producto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("CategoriaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("FechaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaEliminacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<decimal>("PrecioCompra")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("PrecioVenta")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("ProveedorId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Stock")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StockMinimo")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Activo")
+                        .HasDatabaseName("IX_Productos_Activo");
+
+                    b.HasIndex("CategoriaId")
+                        .HasDatabaseName("IX_Productos_CategoriaId");
+
+                    b.HasIndex("Codigo")
+                        .HasDatabaseName("IX_Productos_Codigo");
+
+                    b.HasIndex("ProveedorId")
+                        .HasDatabaseName("IX_Productos_ProveedorId");
+
+                    b.ToTable("Productos");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.Proveedor", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Direccion")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<DateTime>("FechaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaEliminacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<string>("RUC")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Telefono")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Proveedores");
                 });
 
             modelBuilder.Entity("GlamApp.Models.Servicio", b =>
@@ -263,6 +720,9 @@ namespace GlamApp.Migrations
                     b.Property<int>("DuracionMinutos")
                         .HasColumnType("integer");
 
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("FechaActualizacion")
                         .HasColumnType("timestamp with time zone");
 
@@ -282,7 +742,11 @@ namespace GlamApp.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CategoriaId");
+                    b.HasIndex("Activo")
+                        .HasDatabaseName("IX_Servicios_Activo");
+
+                    b.HasIndex("CategoriaId")
+                        .HasDatabaseName("IX_Servicios_CategoriaId");
 
                     b.ToTable("Servicios");
                 });
@@ -307,6 +771,9 @@ namespace GlamApp.Migrations
                         .IsRequired()
                         .HasMaxLength(250)
                         .HasColumnType("character varying(250)");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("FechaActualizacion")
                         .HasColumnType("timestamp with time zone");
@@ -370,6 +837,62 @@ namespace GlamApp.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Usuarios");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.Venta", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("CitaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("FechaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaVenta")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("Subtotal")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("SucursalId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("UsuarioId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("character varying(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CitaId")
+                        .HasDatabaseName("IX_Ventas_CitaId");
+
+                    b.HasIndex("Estado")
+                        .HasDatabaseName("IX_Ventas_Estado");
+
+                    b.HasIndex("FechaVenta")
+                        .HasDatabaseName("IX_Ventas_FechaVenta");
+
+                    b.HasIndex("SucursalId")
+                        .HasDatabaseName("IX_Ventas_SucursalId");
+
+                    b.ToTable("Ventas");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -586,9 +1109,15 @@ namespace GlamApp.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("GlamApp.Models.Sucursal", "Sucursal")
+                        .WithMany()
+                        .HasForeignKey("SucursalId");
+
                     b.Navigation("Cliente");
 
                     b.Navigation("Empleado");
+
+                    b.Navigation("Sucursal");
                 });
 
             modelBuilder.Entity("GlamApp.Models.DetalleCita", b =>
@@ -610,6 +1139,83 @@ namespace GlamApp.Migrations
                     b.Navigation("Servicio");
                 });
 
+            modelBuilder.Entity("GlamApp.Models.DetalleVenta", b =>
+                {
+                    b.HasOne("GlamApp.Models.Producto", "Producto")
+                        .WithMany("DetallesVenta")
+                        .HasForeignKey("ProductoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GlamApp.Models.Venta", "Venta")
+                        .WithMany("DetallesVenta")
+                        .HasForeignKey("VentaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Producto");
+
+                    b.Navigation("Venta");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.Empleado", b =>
+                {
+                    b.HasOne("GlamApp.Models.Sucursal", "Sucursal")
+                        .WithMany()
+                        .HasForeignKey("SucursalId");
+
+                    b.Navigation("Sucursal");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.MovimientoInventario", b =>
+                {
+                    b.HasOne("GlamApp.Models.Producto", "Producto")
+                        .WithMany("Movimientos")
+                        .HasForeignKey("ProductoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GlamApp.Models.Sucursal", "Sucursal")
+                        .WithMany()
+                        .HasForeignKey("SucursalId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Producto");
+
+                    b.Navigation("Sucursal");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.Pago", b =>
+                {
+                    b.HasOne("GlamApp.Models.Venta", "Venta")
+                        .WithMany("Pagos")
+                        .HasForeignKey("VentaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Venta");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.Producto", b =>
+                {
+                    b.HasOne("GlamApp.Models.Categoria", "Categoria")
+                        .WithMany()
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GlamApp.Models.Proveedor", "Proveedor")
+                        .WithMany("Productos")
+                        .HasForeignKey("ProveedorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Categoria");
+
+                    b.Navigation("Proveedor");
+                });
+
             modelBuilder.Entity("GlamApp.Models.Servicio", b =>
                 {
                     b.HasOne("GlamApp.Models.Categoria", "Categoria")
@@ -619,6 +1225,23 @@ namespace GlamApp.Migrations
                         .IsRequired();
 
                     b.Navigation("Categoria");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.Venta", b =>
+                {
+                    b.HasOne("GlamApp.Models.Cita", "Cita")
+                        .WithMany()
+                        .HasForeignKey("CitaId");
+
+                    b.HasOne("GlamApp.Models.Sucursal", "Sucursal")
+                        .WithMany()
+                        .HasForeignKey("SucursalId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cita");
+
+                    b.Navigation("Sucursal");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -680,6 +1303,25 @@ namespace GlamApp.Migrations
             modelBuilder.Entity("GlamApp.Models.Cita", b =>
                 {
                     b.Navigation("DetalleCitas");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.Producto", b =>
+                {
+                    b.Navigation("DetallesVenta");
+
+                    b.Navigation("Movimientos");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.Proveedor", b =>
+                {
+                    b.Navigation("Productos");
+                });
+
+            modelBuilder.Entity("GlamApp.Models.Venta", b =>
+                {
+                    b.Navigation("DetallesVenta");
+
+                    b.Navigation("Pagos");
                 });
 #pragma warning restore 612, 618
         }

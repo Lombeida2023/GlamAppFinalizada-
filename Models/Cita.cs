@@ -12,6 +12,9 @@
       public int EmpleadoId { get; set; }
       public Empleado? Empleado { get; set; }
 
+      public int? SucursalId { get; set; }
+      public Sucursal? Sucursal { get; set; }
+
       public DateTime FechaCita { get; set; }
 
       [Required]

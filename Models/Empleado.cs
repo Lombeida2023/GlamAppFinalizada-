@@ -24,8 +24,12 @@ public class Empleado
     [StringLength(150)]
     public string Email { get; set; } = string.Empty;
 
+    public int? SucursalId { get; set; }
+    public Sucursal? Sucursal { get; set; }
+
     public bool Activo { get; set; } = true;
     public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
     public DateTime FechaActualizacion { get; set; } = DateTime.UtcNow;
     public DateTime? FechaEliminacion { get; set; }
+    public string? EliminadoPor { get; set; }
 }
