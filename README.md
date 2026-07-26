@@ -1,167 +1,200 @@
-# GlamApp — Sistema de Gestión para Salón de Belleza
+ # GlamApp — Sistema de Gestión para Salón de Belleza
+                                          
+  Aplicación web multiplataforma desarrollada con ASP.NET Core MVC, Entity Framework Core y PostgreSQL, diseñada para gestionar 
+  las operaciones completas de un salón de belleza con soporte para 1.000.000 de registros, autenticación avanzada, pasarelas de
+   pago, inteligencia artificial local y despliegue con Docker Swarm.                                                           
+                                                                                                                                
+  ## Tecnologías                                                                                                              
 
-Aplicación web multiplataforma desarrollada con **ASP.NET Core MVC**, **Entity Framework Core** y **PostgreSQL**, diseñada para gestionar las operaciones de un salón de belleza con soporte para 500.000 registros.
+  | Componente | Tecnología |
+  |---|---|
+  | Backend | ASP.NET Core MVC (.NET 10) |
+  | ORM | Entity Framework Core |
+  | Base de datos | PostgreSQL 16 |
+  | Interfaz | Razor Views + Bootstrap 5 |
+  | Autenticación | ASP.NET Core Identity + Google OAuth + MFA |
+  | Iconos | Font Awesome 6 |
+  | Reportes | Rotativa (PDF) |
+  | Pagos | PayPhone API + PayPal Sandbox |
+  | IA local | Ollama (qwen2.5:0.5b) |
+  | Contenedores | Docker + Docker Swarm |
 
-## Tecnologías
+  ## Arquitectura del proyecto
 
-| Componente | Tecnología |
-|-----------|-----------|
-| Backend | ASP.NET Core MVC (.NET 10) |
-| ORM | Entity Framework Core |
-| Base de datos | PostgreSQL |
-| Interfaz | Razor Views + Bootstrap 5 |
-| Autenticación | ASP.NET Core Identity |
-| Iconos | Font Awesome 6 |
+  GlamApp/
+  ├── Models/                → Entidades del dominio
+  │   └── Ia/                → Modelos para integración con Ollama
+  ├── Data/                  → AppDbContext (IdentityDbContext)
+  ├── Controllers/           → Controladores MVC y API
+  ├── Views/                 → Interfaces Razor
+  ├── Services/              → Servicios de negocio
+  │   ├── Interfaces/        → 7 interfaces de servicio
+  │   └── Payments/          → Pasarelas PayPhone y PayPal
+  ├── Settings/              → Clases de configuración
+  ├── ViewModels/            → Datos preparados para vistas
+  ├── Migrations/            → Historial de cambios de BD
+  ├── Areas/Identity/        → Páginas de autenticación
+  ├── Program.cs             → Configuración y arranque
+  ├── Dockerfile             → Imagen Docker
+  └── appsettings.json       → Configuración general
 
-## Arquitectura del proyecto
+  ## Tablas de la base de datos
 
-```
-GlamApp/
-├── Models/          → Entidades del dominio
-├── Data/            → AppDbContext (IdentityDbContext)
-├── Controllers/     → Controladores MVC
-├── Views/           → Interfaces Razor
-├── Services/        → SeederService (carga masiva)
-├── ViewModels/      → Datos preparados para vistas
-├── Migrations/      → Historial de cambios de BD
-├── Areas/Identity/  → Páginas de autenticación
-├── Program.cs       → Configuración y arranque
-└── appsettings.json → Cadena de conexión
-```
+  | Tabla | Registros |
+  |---|---|
+  | Categorias | 10 |
+  | Servicios | 50 |
+  | Sucursales | 10 |
+  | Empleados | 100 |
+  | Clientes | 1.000 |
+  | Citas | 5.000 |
+  | DetalleCitas | 10.000 |
+  | Proveedores | 50 |
+  | Productos | 200 |
+  | Ventas | 500.000 |
+  | DetallesVenta | 500.000 |
+  | Pagos | 500.000 |
+  | MovimientosInventario | 500.000 |
+  | **Total** | **~1.000.000** |
 
-## Tablas de la base de datos
+  ## Requisitos previos
 
-| Tabla | Registros |
-|-------|-----------|
-| Categorias | 100 |
-| Servicios | 2.000 |
-| Sucursales | 1.800 |
-| Usuarios | 100 |
-| Empleados | 1.000 |
-| Clientes | 80.000 |
-| Citas | 150.000 |
-| DetalleCitas | 265.000 |
-| **Total** | **500.000** |
+  - .NET 10 SDK
+  - PostgreSQL 16+
+  - Git
+  - Docker (opcional, para despliegue con Swarm)
+  - Ollama (opcional, para el Asistente IA)
 
-## Requisitos previos
+  ## Instalación y ejecución local
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- [PostgreSQL 15+](https://www.postgresql.org/download/)
-- [Git](https://git-scm.com/)
+  ### 1. Clonar el repositorio
 
-## Instalación y ejecución
+  ```bash
+  git clone https://github.com/Lombeida2023/GlamAppFinalizada-.git
+  cd GlamAppFinalizada-
 
-### 1. Clonar el repositorio
+  2. Configurar la base de datos
 
-```bash
-git clone https://github.com/Lombeida2023/GlamApp.git
-cd GlamApp
-```
+  Editar appsettings.json:
 
-### 2. Configurar la base de datos
-
-Copiar el archivo de ejemplo y editar la cadena de conexión:
-
-```bash
-cp appsettings.example.json appsettings.json
-```
-
-Editar `appsettings.json`:
-
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Database=glamapp;Username=postgres;Password=TU_PASSWORD"
+  {
+    "ConnectionStrings": {
+      "DefaultConnection": "Host=localhost;Database=glamapp;Username=postgres;Password=TU_PASSWORD"
+    }
   }
-}
-```
 
-### 3. Aplicar migraciones
+  3. Aplicar migraciones
 
-```bash
-dotnet ef database update
-```
+  dotnet ef database update
 
-### 4. Ejecutar la aplicación
+  4. Ejecutar la aplicación
 
-```bash
-dotnet run
-```
+  dotnet run
 
-La aplicación estará disponible en `http://localhost:5055`.
+  5. Registrar usuario y cargar datos
 
-### 5. Registrar usuario y cargar datos
+  1. Abrir https://localhost:7056
+  2. Registrarse y crear una cuenta
+  3. Iniciar sesión
+  4. Ir a Resetear y regenerar datos
+  5. Esperar mientras se generan los registros
 
-1. Abrir `http://localhost:5055`
-2. Hacer clic en **Registrarse** y crear una cuenta
-3. Iniciar sesión
-4. Hacer clic en **Resetear y regenerar datos** (botón rojo)
-5. Esperar varios minutos mientras se generan los 500.000 registros
+  Despliegue con Docker Swarm
 
-## Verificación de 500.000 registros
+  1. Construir la imagen
 
-Ejecutar en pgAdmin o psql:
+  docker build -t glamapp:latest .
 
-```sql
-SELECT
-  (SELECT COUNT(*) FROM "Categorias")   AS categorias,
-  (SELECT COUNT(*) FROM "Servicios")    AS servicios,
-  (SELECT COUNT(*) FROM "Sucursales")   AS sucursales,
-  (SELECT COUNT(*) FROM "Usuarios")     AS usuarios,
-  (SELECT COUNT(*) FROM "Empleados")    AS empleados,
-  (SELECT COUNT(*) FROM "Clientes")     AS clientes,
-  (SELECT COUNT(*) FROM "Citas")        AS citas,
-  (SELECT COUNT(*) FROM "DetalleCitas") AS detalle_citas,
-  (SELECT COUNT(*) FROM "Categorias") +
-  (SELECT COUNT(*) FROM "Servicios")  +
-  (SELECT COUNT(*) FROM "Sucursales") +
-  (SELECT COUNT(*) FROM "Usuarios")   +
-  (SELECT COUNT(*) FROM "Empleados")  +
-  (SELECT COUNT(*) FROM "Clientes")   +
-  (SELECT COUNT(*) FROM "Citas")      +
-  (SELECT COUNT(*) FROM "DetalleCitas") AS total_registros;
-```
+  2. Inicializar el Swarm
 
-**Resultado esperado:** `500000`
+  docker swarm init
 
-## Módulos CRUD
+  3. Descargar el modelo de IA
 
-| Módulo | Filtro | Paginación | Eliminación lógica |
-|--------|--------|------------|-------------------|
-| Categorías | Nombre | ✅ 20/pág | ✅ |
-| Servicios | Nombre / Categoría | ✅ 20/pág | ✅ |
-| Clientes | Nombre / Apellido / Email | ✅ 20/pág | ✅ |
-| Empleados | Nombre / Especialidad | ✅ 20/pág | ✅ |
-| Citas | Estado / Fecha | ✅ 20/pág | ✅ |
-| Sucursales | Nombre / Ciudad | ✅ 20/pág | ✅ |
+  docker run --rm -v ollama_data:/root/.ollama ollama/ollama pull qwen2.5:0.5b
 
-## Ejemplo de paginación desde base de datos
+  4. Desplegar el stack
 
-```csharp
-var query = _context.Clientes
-    .AsNoTracking()
-    .Where(c => c.Activo && c.Nombre.Contains(buscar))
-    .OrderBy(c => c.Apellido);
+  docker stack deploy -c docker-stack.yml glamapp
 
-var total = await query.CountAsync();
-var items = await query
-    .Skip((pagina - 1) * 20)
-    .Take(20)
-    .ToListAsync();
-```
+  5. Verificar los servicios
 
-## Ejemplo de eliminación lógica
+  docker service ls
 
-```csharp
-cliente.Activo = false;
-cliente.FechaEliminacion = DateTime.UtcNow;
-await _context.SaveChangesAsync();
-```
+  La aplicación estará disponible en http://localhost:8081.
 
-## Panel de administrador
+  Módulos CRUD
 
-El primer usuario registrado recibe automáticamente el rol **Admin** y tiene acceso al panel de administración (`/Dashboard`) con estadísticas en tiempo real.
+  ┌─────────────┬───────────────────────────┬────────────┬────────────────────┐
+  │   Módulo    │          Filtro           │ Paginación │ Eliminación lógica │
+  ├─────────────┼───────────────────────────┼────────────┼────────────────────┤
+  │ Categorías  │ Nombre                    │ ✅ 20/pág  │ ✅                 │
+  ├─────────────┼───────────────────────────┼────────────┼────────────────────┤
+  │ Servicios   │ Nombre / Categoría        │ ✅ 20/pág  │ ✅                 │
+  ├─────────────┼───────────────────────────┼────────────┼────────────────────┤
+  │ Clientes    │ Nombre / Apellido / Email │ ✅ 20/pág  │ ✅                 │
+  ├─────────────┼───────────────────────────┼────────────┼────────────────────┤
+  │ Empleados   │ Nombre / Especialidad     │ ✅ 20/pág  │ ✅                 │
+  ├─────────────┼───────────────────────────┼────────────┼────────────────────┤
+  │ Citas       │ Estado / Fecha            │ ✅ 20/pág  │ ✅                 │
+  ├─────────────┼───────────────────────────┼────────────┼────────────────────┤
+  │ Sucursales  │ Nombre / Ciudad           │ ✅ 20/pág  │ ✅                 │
+  ├─────────────┼───────────────────────────┼────────────┼────────────────────┤
+  │ Proveedores │ Nombre / RUC              │ ✅ 20/pág  │ ✅                 │
+  ├─────────────┼───────────────────────────┼────────────┼────────────────────┤
+  │ Productos   │ Nombre / Categoría        │ ✅ 20/pág  │ ✅                 │
+  ├─────────────┼───────────────────────────┼────────────┼────────────────────┤
+  │ Ventas      │ Fecha / Estado            │ ✅ 20/pág  │ —                  │
+  ├─────────────┼───────────────────────────┼────────────┼────────────────────┤
+  │ Pagos       │ Método / Estado           │ ✅ 20/pág  │ —                  │
+  └─────────────┴───────────────────────────┴────────────┴────────────────────┘
 
-## Autor
+  Autenticación y seguridad
 
-**aelombeida** — [github.com/Lombeida2023/GlamApp](https://github.com/Lombeida2023/GlamApp)
+  - Registro y login con ASP.NET Core Identity
+  - Google OAuth — inicio de sesión con cuenta Google
+  - Confirmación de email — vía Gmail SMTP
+  - Recuperación de contraseña — enlace por correo
+  - MFA — autenticación de dos factores con Google Authenticator (TOTP)
+  - Lockout — bloqueo tras 5 intentos fallidos por 5 minutos
+  - Roles — Admin, Supervisor, Operador, Auditor, Consulta, Cliente
+  - Auditoría — registro de cada login (éxito, fallo, bloqueo)
+
+  Pasarelas de pago
+
+  - PayPhone — pago mediante API Link
+  - PayPal — pago Sandbox con redirección
+
+  Asistente de Belleza (IA local)
+
+  Integración con Ollama mediante el modelo qwen2.5:0.5b. Permite al usuario autenticado hacer preguntas en lenguaje natural
+  sobre servicios, citas y recomendaciones del salón, y recibir respuestas generadas localmente sin depender de servicios
+  externos.
+
+  Endpoint: POST /api/ia/generar
+
+  Servicios implementados
+
+  ┌───────────────────┬──────────────────────────────────────────────┐
+  │     Interfaz      │                Implementación                │
+  ├───────────────────┼──────────────────────────────────────────────┤
+  │ IAIService        │ AIService                                    │
+  ├───────────────────┼──────────────────────────────────────────────┤
+  │ IEmailService     │ EmailQueueService                            │
+  ├───────────────────┼──────────────────────────────────────────────┤
+  │ IInventoryService │ InventoryService                             │
+  ├───────────────────┼──────────────────────────────────────────────┤
+  │ IPaymentService   │ PaymentService                               │
+  ├───────────────────┼──────────────────────────────────────────────┤
+  │ IPaymentGateway   │ PayPhonePaymentGateway, PayPalPaymentGateway │
+  ├───────────────────┼──────────────────────────────────────────────┤
+  │ IAuditService     │ AuditService                                 │
+  ├───────────────────┼──────────────────────────────────────────────┤
+  │ IAccountService   │ AccountService                               │
+  └───────────────────┴──────────────────────────────────────────────┘
+
+  Autor
+
+  aelombeida — https://github.com/Lombeida2023/GlamAppFinalizada-
+
+  ---
